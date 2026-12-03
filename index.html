@@ -188,7 +188,7 @@
     .skill .tags span { background: var(--surface-2); }
 
     /* Projects */
-    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .proj { overflow: hidden; display: flex; flex-direction: column; }
     .thumb { position: relative; background: var(--panel); color: var(--panel-ink); padding: 22px 22px 24px; font-family: var(--mono); font-size: 0.8rem; line-height: 1.9; min-height: 168px; overflow: hidden; }
     .thumb .dim { color: var(--panel-dim); }
@@ -251,6 +251,15 @@
     .carry { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .carry span { font-family: var(--mono); font-size: 0.78rem; padding: 4px 10px; border-radius: 6px; border: 1px dashed var(--line); color: var(--muted); transition: all .3s; word-break: break-all; }
     .carry span.on { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+
+    /* API vs database demo */
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .pbox { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-family: var(--mono); font-size: 0.78rem; line-height: 1.7; min-height: 104px; word-break: break-word; transition: border-color .25s, background-color .25s, opacity .25s; }
+    .pbox .ptitle { display: block; font-family: var(--body); font-weight: 600; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+    .pbox.ok { border-color: var(--good); background: var(--good-soft); }
+    .pbox.bad { border-color: var(--bad); background: var(--bad-soft); }
+    .pbox.skip { opacity: .5; border-style: dashed; }
+    .pbox .dimtxt { color: var(--muted); }
 
     /* Certificates */
     .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -421,7 +430,7 @@
             <p>I focus on identifying risks before they reach customers, improving test reliability, and preventing defects through practical automation and systematic testing. By combining problem-solving with tools such as Selenium, Java, TestNG, RestAssured, and CI/CD workflows, I aim to make software releases more predictable and reduce the effort spent on repetitive testing.</p>
             <p>My approach is simple: understand the problem, find its root cause, build an effective solution, and <strong>verify that it works</strong>. The goal is not just to automate tests, but to help teams release software with confidence.</p>
             <div class="stats">
-              <div class="stat"><b data-count="3" data-dec="0">3</b><span>Automation projects</span></div>
+              <div class="stat"><b data-count="4" data-dec="0">4</b><span>Automation projects</span></div>
               <div class="stat"><b data-count="10" data-dec="0">10</b><span>Chained API tests</span></div>
               <div class="stat"><b data-count="7" data-dec="0">7</b><span>UI test cases, positive and negative</span></div>
               <div class="stat"><b data-count="8.45" data-dec="2">8.45</b><span>B.Tech CGPA</span></div>
@@ -514,10 +523,10 @@
         <div class="skills-grid">
           <div class="spot tilt skill reveal"><h3>The page is slow or unpredictable</h3><div class="tags"><span>Selenium WebDriver</span><span>TestNG</span><span>Page Object Model</span><span>Explicit waits</span><span>Maven</span></div></div>
           <div class="spot tilt skill reveal" style="--i:1"><h3>The API contract might break</h3><div class="tags"><span>RestAssured</span><span>Postman with Chai</span><span>Hamcrest</span><span>REST and CRUD validation</span><span>Bearer-token auth</span></div></div>
-          <div class="spot tilt skill reveal" style="--i:2"><h3>The data keeps changing</h3><div class="tags"><span>TestNG Data Providers</span><span>Apache POI</span><span>JDBC</span><span>Oracle SQL</span><span>MySQL</span></div></div>
-          <div class="spot tilt skill reveal"><h3>Nobody trusts a failing test</h3><div class="tags"><span>ExtentReports</span><span>Failure screenshots</span><span>JIRA</span><span>Defect life cycle</span><span>Smoke, sanity, regression</span><span>Exploratory testing</span><span>UAT</span></div></div>
+          <div class="spot tilt skill reveal" style="--i:2"><h3>The data keeps changing</h3><div class="tags"><span>TestNG Data Providers</span><span>Apache POI</span><span>JDBC</span><span>Oracle SQL</span><span>MySQL</span><span>API and database validation</span></div></div>
+          <div class="spot tilt skill reveal"><h3>Nobody trusts a failing test</h3><div class="tags"><span>ExtentReports</span><span>Log4j2 logging</span><span>Failure screenshots</span><span>JIRA</span><span>Defect life cycle</span><span>Smoke, sanity, regression</span><span>Exploratory testing</span><span>UAT</span></div></div>
           <div class="spot tilt skill reveal" style="--i:1"><h3>Shipping has to stay fast</h3><div class="tags"><span>Git and GitHub</span><span>Jenkins</span><span>Docker</span><span>AWS CodePipeline</span><span>AWS ECS and EKS</span><span>AWS CloudWatch</span></div></div>
-          <div class="spot tilt skill reveal" style="--i:2"><h3>Clear behaviour, solid code</h3><div class="tags"><span>Cucumber (BDD)</span><span>Agile and Scrum</span><span>SDLC and STLC</span><span>Core Java and OOP</span><span>Collections</span><span>Multithreading</span><span>Python</span><span>JavaScript (ES6)</span></div></div>
+          <div class="spot tilt skill reveal" style="--i:2"><h3>Clear behaviour, solid code</h3><div class="tags"><span>Cucumber (BDD)</span><span>Agile and Scrum</span><span>SDLC and STLC</span><span>Core Java and OOP</span><span>Collections</span><span>Multithreading</span><span>Python</span><span>JavaScript (ES6)</span><span>Spring Boot (as test target)</span></div></div>
         </div>
       </div>
     </section>
@@ -525,10 +534,28 @@
     <!-- PROJECTS -->
     <section class="block" id="projects">
       <div class="wrap">
-        <div class="sec-head reveal"><h2>Featured Projects</h2><p>Three problems I solved. Open a case file to read the story and try the idea.</p></div>
+        <div class="sec-head reveal"><h2>Featured Projects</h2><p>Four problems I solved. Open a case file to read the story and try the idea.</p></div>
         <div class="proj-grid">
 
           <article class="spot tilt proj reveal">
+            <div class="thumb">
+              <div class="dim">$ mvn test</div>
+              <div><span class="ok">PASS</span> create user, DB row found</div>
+              <div><span class="ok">PASS</span> update user, DB row changed</div>
+              <div><span class="ok">PASS</span> delete user, DB row gone</div>
+            </div>
+            <div class="proj-body">
+              <h3>API + Database Integration Testing</h3>
+              <p>Every API call checked twice: once in the response, once in the MySQL table.</p>
+              <ul class="chips"><li>Java</li><li>RestAssured</li><li>JDBC</li><li>MySQL</li><li>TestNG</li><li>Spring Boot</li></ul>
+              <div class="proj-actions">
+                <button class="btn-sm" type="button" data-open="dlg4">Read the case file</button>
+                <a href="https://github.com/Madhavi-id3/api-database-integration-testing">View code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="spot tilt proj reveal" style="--i:1">
             <div class="thumb">
               <div class="dim">$ mvn test</div>
               <div><span class="ok">PASS</span> LoginTest</div>
@@ -546,7 +573,7 @@
             </div>
           </article>
 
-          <article class="spot tilt proj reveal" style="--i:1">
+          <article class="spot tilt proj reveal">
             <div class="thumb">
               <div class="dim">$ mvn test -Dgroups=smoke</div>
               <div><span class="ok">PASS</span> search flights</div>
@@ -564,7 +591,7 @@
             </div>
           </article>
 
-          <article class="spot tilt proj reveal" style="--i:2">
+          <article class="spot tilt proj reveal" style="--i:1">
             <div class="thumb">
               <div class="dim">$ mvn test</div>
               <div><span class="ok">PASS</span> register user</div>
@@ -670,7 +697,7 @@
     <button class="close" type="button" aria-label="Close case file">&times;</button>
     <div class="case">
       <div>
-        <p class="case-tag">Case file 1</p>
+        <p class="case-tag">Case file 2</p>
         <h3 id="dlg1t">The test that failed for the wrong reason</h3>
         <div class="blk"><h4>The situation</h4><p>UI automation has a classic trap: a script clicks before the page has finished loading, fails, and everyone blames the product. I built around that from day one on an e-commerce demo site.</p></div>
         <div class="blk"><h4>What I did</h4><p>I stopped telling the test <em>when</em> to move and told it <em>what to wait for</em>. Explicit waits make every step patient. The Page Object Model gives each page one home, so a changed button means one edit, not twenty. The URL and browser live in config.properties, so the same suite runs anywhere with a one-line change.</p></div>
@@ -695,7 +722,7 @@
     <button class="close" type="button" aria-label="Close case file">&times;</button>
     <div class="case">
       <div>
-        <p class="case-tag">Case file 2</p>
+        <p class="case-tag">Case file 3</p>
         <h3 id="dlg2t">One booking flow, many passengers</h3>
         <div class="blk"><h4>The situation</h4><p>A flight booking is one journey with endless variations: different routes, different passengers. Copy-pasting a test for each one would turn the suite into a maintenance problem.</p></div>
         <div class="blk"><h4>What I did</h4><p>I wrote the journey once (search, reserve, purchase, confirm) and let Excel drive it. TestNG Data Providers read each row through Apache POI, and the same test runs once per booking. Smoke and functional groups mean a quick check does not need the full run, and a screenshot utility captures the screen the moment something fails.</p></div>
@@ -723,7 +750,7 @@
     <button class="close" type="button" aria-label="Close case file">&times;</button>
     <div class="case">
       <div>
-        <p class="case-tag">Case file 3</p>
+        <p class="case-tag">Case file 4</p>
         <h3 id="dlg3t">The API suite that could only run once</h3>
         <div class="blk"><h4>The situation</h4><p>API tests have a quiet habit: they pass the first time and fail the second, because the user they created already exists. They also lean on each other, since logging in produces the token every later call needs.</p></div>
         <div class="blk"><h4>What I did</h4><p>Each run builds a fresh email from a timestamp, so the suite can re-run forever without cleanup. The bearer token and contact ID travel from one test to the next, from registration to logout. RestAssured and Hamcrest check status codes, status lines and response bodies. A matching Postman collection (Chai assertions, collection variables, pre-request scripts, all written in JavaScript) lets anyone run the same flow without writing code.</p></div>
@@ -742,6 +769,34 @@
         </ol>
         <button class="run" type="button" id="runChain"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Run the suite</button>
         <div class="result" id="chainOut" aria-live="polite" style="margin:14px 0 0;min-height:0;">Every run builds a new email, so nothing clashes.</div>
+        <p class="note">Illustration of the idea, not a live API call.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="case-dialog" id="dlg4" aria-labelledby="dlg4t">
+    <button class="close" type="button" aria-label="Close case file">&times;</button>
+    <div class="case">
+      <div>
+        <p class="case-tag">Case file 1</p>
+        <h3 id="dlg4t">The 200 OK that saved nothing</h3>
+        <div class="blk"><h4>The situation</h4><p>An API response only tells you what the server said. A 200 OK can hide an update that never reached the database, or a delete that left the row behind. Checking the response alone means trusting the very thing you are testing.</p></div>
+        <div class="blk"><h4>What I did</h4><p>I built the whole stack: a Spring Boot User Management API, a RestAssured and TestNG test suite, and a MySQL database. After every create, update and delete call, the test queries MySQL over JDBC and compares the stored row with what the API returned. Duplicate-email rejection and 404 responses for deleted or unknown users cover the negative side. Database credentials come from an environment variable, never from source code. Log4j2 and ExtentReports record every run, and a Postman collection mirrors the same CRUD flow.</p></div>
+        <div class="blk"><h4>The outcome</h4><p>Eight positive and negative tests run end to end. The latest verified run finished with 8 passed, 0 failed and 0 skipped, plus an HTML report to show for it.</p></div>
+        <a class="gh" href="https://github.com/Madhavi-id3/api-database-integration-testing">View the code on GitHub</a>
+      </div>
+      <div class="demo" id="demoDb">
+        <p class="demo-cap">Try it: update a user, then decide what to check</p>
+        <div class="seg" role="group" aria-label="What the test checks">
+          <button type="button" data-mode="api" aria-pressed="true">Check the API only</button>
+          <button type="button" data-mode="both" aria-pressed="false">Check API + database</button>
+        </div>
+        <div class="pair" aria-live="polite">
+          <div class="pbox" id="apiBox"><span class="ptitle">API response</span><span class="dimtxt">PUT /api/users/1</span></div>
+          <div class="pbox" id="dbBox"><span class="ptitle">MySQL row (JDBC)</span><span class="dimtxt">SELECT ... WHERE id = 1</span></div>
+        </div>
+        <button class="run" type="button" id="runDb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Run the update test</button>
+        <div class="result" id="dbOut" aria-live="polite" style="margin:14px 0 0;min-height:0;">Simulated bug: the API says it saved the new name, but nothing was written.</div>
         <p class="note">Illustration of the idea, not a live API call.</p>
       </div>
     </div>
@@ -996,6 +1051,48 @@
               if (i === steps.length - 1) { out.className = 'result pass'; out.innerHTML = '<b>PASS</b> Run ' + n + ' used a brand-new email, so it never clashes with the run before.'; }
             }, 400 + i * 550));
           });
+        });
+      })();
+
+      /* Demo 4: API response vs database row */
+      (function () {
+        var box = $('demoDb'), apiBox = $('apiBox'), dbBox = $('dbBox'), out = $('dbOut');
+        var btns = box.querySelectorAll('.seg button'), mode = 'api', timers = [];
+        var apiHtml = '<span class="ptitle">API response</span>PUT /api/users/1<br><b>200 OK</b><br>name: "Asha"';
+        var dbIdle = '<span class="ptitle">MySQL row (JDBC)</span><span class="dimtxt">SELECT ... WHERE id = 1</span>';
+        var apiIdle = '<span class="ptitle">API response</span><span class="dimtxt">PUT /api/users/1</span>';
+        function reset() {
+          timers.forEach(clearTimeout); timers = [];
+          apiBox.className = 'pbox'; dbBox.className = 'pbox';
+          apiBox.innerHTML = apiIdle; dbBox.innerHTML = dbIdle;
+          out.className = 'result'; out.textContent = 'Simulated bug: the API says it saved the new name, but nothing was written.';
+        }
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            mode = b.getAttribute('data-mode');
+            btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            reset();
+          });
+        });
+        $('runDb').addEventListener('click', function () {
+          reset(); out.textContent = 'Running...';
+          timers.push(setTimeout(function () { apiBox.innerHTML = apiHtml; apiBox.className = 'pbox ok'; }, 450));
+          timers.push(setTimeout(function () {
+            if (mode === 'api') {
+              dbBox.innerHTML = '<span class="ptitle">MySQL row (JDBC)</span><span class="dimtxt">not checked</span>'; dbBox.className = 'pbox skip';
+            } else {
+              dbBox.innerHTML = '<span class="ptitle">MySQL row (JDBC)</span>id: 1<br><b>name: "Ravi"</b><br>expected "Asha"'; dbBox.className = 'pbox bad';
+            }
+          }, 1000));
+          timers.push(setTimeout(function () {
+            if (mode === 'api') {
+              out.className = 'result pass';
+              out.innerHTML = '<b>PASS</b> The response said 200 OK, so the test passed. The database was never looked at, so a bug that saved nothing slips through.';
+            } else {
+              out.className = 'result fail';
+              out.innerHTML = '<b>FAIL</b> The API said 200 OK, but the row in MySQL still holds the old name. Checking the database catches what the response hid.';
+            }
+          }, 1600));
         });
       })();
 
