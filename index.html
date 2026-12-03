@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Madhavi Vempati | QA Automation Engineer</title>
   <meta name="description" content="QA Automation Engineer in Hyderabad. I build Selenium and API test suites in Java that wait for the page, survive re-runs and report exactly what broke.">
+  <link rel="canonical" href="https://madhavi-id3.github.io/">
+  <meta name="theme-color" content="#4252D6">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Madhavi Vempati">
+  <meta property="og:title" content="Madhavi Vempati | QA Automation Engineer">
+  <meta property="og:description" content="Selenium, RestAssured and API + database test suites in Java that wait for the page, survive re-runs and report exactly what broke.">
+  <meta property="og:url" content="https://madhavi-id3.github.io/">
+  <meta property="og:image" content="https://madhavi-id3.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Madhavi Vempati, QA Automation Engineer. Terminal showing three passing API and database tests.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Madhavi Vempati | QA Automation Engineer">
+  <meta name="twitter:description" content="Selenium, RestAssured and API + database test suites in Java that wait for the page, survive re-runs and report exactly what broke.">
+  <meta name="twitter:image" content="https://madhavi-id3.github.io/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -93,6 +108,13 @@
     .caret { display: inline-block; width: 3px; height: 1.1em; background: var(--accent); margin-left: 3px; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
     .lede { color: var(--muted); max-width: 35rem; margin: 0 0 30px; font-size: 1.1rem; }
+    .status { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); font-size: 0.92rem; font-weight: 600; }
+    .status .live { width: 9px; height: 9px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 var(--good); animation: livePulse 2s infinite; flex: none; }
+    @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(20,128,79,.45); } 70% { box-shadow: 0 0 0 9px rgba(20,128,79,0); } 100% { box-shadow: 0 0 0 0 rgba(20,128,79,0); } }
+    @media (prefers-reduced-motion: reduce) { .status .live { animation: none; } }
+    .shot { margin: 18px 0 0; }
+    .shot img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
+    .shot figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
     .socials { display: flex; gap: 10px; margin-top: 26px; }
     .socials a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: transform .15s; }
     .socials a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
@@ -376,6 +398,7 @@
           <h1 class="rise" style="--d:1">Madhavi Vempati.</h1>
           <p class="role rise" style="--d:2"><span class="typed" id="typed">I automate the checks nobody wants to repeat.</span><span class="caret" aria-hidden="true"></span></p>
           <p class="lede rise" style="--d:3">QA automation engineer who turns release-day worry into repeatable proof. I build Selenium and API test suites in Java that wait for the page, survive re-runs and report exactly what broke.</p>
+          <p class="status rise" style="--d:3"><span class="live" aria-hidden="true"></span>Open to entry-level QA Automation roles &middot; Hyderabad, India</p>
           <div class="actions rise" style="--d:4">
             <a class="btn primary" href="#projects">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -384,6 +407,10 @@
             <a class="btn secondary" href="#contact">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
               Get In Touch
+            </a>
+            <a class="btn secondary" href="Madhavi_Vempati_Resume.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 19h16"/></svg>
+              Download Resume
             </a>
           </div>
           <div class="socials rise" style="--d:5">
@@ -783,6 +810,10 @@
         <div class="blk"><h4>The situation</h4><p>An API response only tells you what the server said. A 200 OK can hide an update that never reached the database, or a delete that left the row behind. Checking the response alone means trusting the very thing you are testing.</p></div>
         <div class="blk"><h4>What I did</h4><p>I built the whole stack: a Spring Boot User Management API, a RestAssured and TestNG test suite, and a MySQL database. After every create, update and delete call, the test queries MySQL over JDBC and compares the stored row with what the API returned. Duplicate-email rejection and 404 responses for deleted or unknown users cover the negative side. Database credentials come from an environment variable, never from source code. Log4j2 and ExtentReports record every run, and a Postman collection mirrors the same CRUD flow.</p></div>
         <div class="blk"><h4>The outcome</h4><p>Eight positive and negative tests run end to end. The latest verified run finished with 8 passed, 0 failed and 0 skipped, plus an HTML report to show for it.</p></div>
+        <figure class="shot">
+          <a href="images/api-extent-report.png" target="_blank" rel="noopener"><img src="images/api-extent-report.png" width="1848" height="893" loading="lazy" alt="ExtentReports page from the latest run showing all eight API and database tests passing: createUserTest, getUserByIdTest, getAllUsersTest, updateUserTest, duplicateEmailTest, deleteUserTest, getDeletedUserTest and getNonexistentUserTest"></a>
+          <figcaption>A real ExtentReports page from the latest run. All eight tests pass. Click to enlarge.</figcaption>
+        </figure>
         <a class="gh" href="https://github.com/Madhavi-id3/api-database-integration-testing">View the code on GitHub</a>
       </div>
       <div class="demo" id="demoDb">
